@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>武汉出发宜昌周末两天自驾计划</title>
+  <style>
+    :root {
+      --ink: #10263b;
+      --ink-soft: #4b6173;
+      --sea: #0f5968;
+      --sea-deep: #0b4252;
+      --gold: #d38a1b;
+      --gold-soft: #f8edd8;
+      --mist: #edf4f6;
+      --sand: #f7f3ea;
+      --card: rgba(255, 255, 255, 0.9);
+      --line: rgba(16, 38, 59, 0.12);
+      --good: #1e7d56;
+      --shadow: 0 18px 48px rgba(12, 38, 55, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(211, 138, 27, 0.2), transparent 20rem),
+        radial-gradient(circle at left 20%, rgba(15, 89, 104, 0.14), transparent 24rem),
+        linear-gradient(180deg, #f7fbfc 0%, #f7f3ea 100%);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .page-shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 18px;
+      padding: 34px 28px 26px;
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(15, 89, 104, 0.95), rgba(11, 66, 82, 0.9)),
+        url("./yichang-weekend-assets/three-gorges-dam.jpg") center/cover;
+      color: #fff;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(125deg, rgba(6, 21, 29, 0.18), rgba(6, 21, 29, 0.5)),
+        radial-gradient(circle at top right, rgba(255, 211, 146, 0.35), transparent 16rem);
+      z-index: -1;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.18;
+    }
+
+    h1 {
+      max-width: 12ch;
+      font-size: clamp(2rem, 4.8vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .hero-stat {
+      padding: 16px 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-stat strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .hero-stat span {
+      display: block;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 0 16px;
+      margin-top: 8px;
+      background: linear-gradient(180deg, rgba(247, 251, 252, 0.94), rgba(247, 251, 252, 0.74), transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .quick-nav a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      color: var(--sea-deep);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(12, 38, 55, 0.05);
+    }
+
+    section {
+      margin-top: 22px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      backdrop-filter: blur(14px);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head p,
+    .muted {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .route-grid,
+    .reason-grid,
+    .place-grid,
+    .stay-grid,
+    .food-grid,
+    .nav-grid,
+    .refs-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .route-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .route-card,
+    .reason-card,
+    .budget-card,
+    .stay-card,
+    .food-card,
+    .nav-card,
+    .refs-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(244, 248, 249, 0.9));
+    }
+
+    .route-card strong,
+    .reason-card strong,
+    .budget-card strong,
+    .stay-card strong,
+    .food-card strong,
+    .nav-card strong,
+    .refs-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .route-card small,
+    .reason-card small,
+    .food-card small,
+    .stay-card small,
+    .budget-card small,
+    .refs-card small {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .reason-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .time-stamp {
+      position: relative;
+      padding-top: 4px;
+      color: var(--sea);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .time-stamp::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 34px;
+      bottom: -18px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(15, 89, 104, 0.28), rgba(15, 89, 104, 0.06));
+    }
+
+    .time-row:last-child .time-stamp::after {
+      display: none;
+    }
+
+    .time-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #ffffff, #f4f8f9);
+      border: 1px solid var(--line);
+    }
+
+    .time-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .time-card p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--mist);
+      color: var(--sea-deep);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .place-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .place-card {
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(245, 249, 250, 0.94));
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 34px rgba(12, 38, 55, 0.08);
+    }
+
+    .place-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .place-body {
+      padding: 18px;
+    }
+
+    .place-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 89, 104, 0.08);
+      color: var(--sea-deep);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .place-body p {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+    }
+
+    .place-body ul,
+    .notes ul,
+    .refs-card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(12, 38, 55, 0.1);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--sea), #16758a);
+      color: #fff;
+    }
+
+    .button.secondary {
+      background: #fff;
+      border-color: rgba(15, 89, 104, 0.18);
+      color: var(--sea-deep);
+    }
+
+    .budget-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 16px;
+    }
+
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .budget-table th,
+    .budget-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(16, 38, 59, 0.08);
+      vertical-align: top;
+    }
+
+    .budget-table th {
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: rgba(15, 89, 104, 0.05);
+    }
+
+    .budget-table tr:last-child td {
+      border-bottom: 0;
+      font-weight: 800;
+      color: var(--sea-deep);
+      background: rgba(211, 138, 27, 0.08);
+    }
+
+    .stay-grid,
+    .food-grid,
+    .nav-grid,
+    .refs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+    }
+
+    .nav-card p,
+    .stay-card p,
+    .food-card p,
+    .refs-card p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(243, 248, 248, 0.9));
+      border: 1px solid var(--line);
+    }
+
+    .note-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .source-strip {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(15, 89, 104, 0.08), rgba(15, 89, 104, 0.03));
+      color: var(--sea-deep);
+      font-size: 0.92rem;
+    }
+
+    .source-strip a,
+    .refs-card a {
+      color: var(--sea);
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .route-grid,
+      .reason-grid,
+      .place-grid,
+      .budget-layout,
+      .stay-grid,
+      .food-grid,
+      .nav-grid,
+      .notes,
+      .refs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px 22px 22px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-shell {
+        width: min(calc(100% - 20px), var(--max));
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .time-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .time-stamp {
+        padding-left: 10px;
+      }
+
+      .time-stamp::after {
+        display: none;
+      }
+
+      h1 {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero" id="top">
+      <div class="hero-top">
+        <span class="eyebrow">武汉出发 · 4 人 · 2026 年 4 月 18 日至 4 月 19 日</span>
+        <span class="tag">预算目标：人均 500 元以内，不含油费 / 过路费 / 停车</span>
+      </div>
+      <h1>两天一夜宜昌自驾，主打顺路、充实、预算稳</h1>
+      <p class="hero-copy">
+        这套路线把大工程景观、峡谷瀑布、城市夜游和宜昌本地吃喝放在一条相对顺的线上。核心思路是周六直接打卡三峡大坝，
+        晚上住在宜昌城区，周日去三峡大瀑布后顺势回城看博物馆，再走高速返回武汉，避免清江画廊、柴埠溪这类会明显拉长路程的点。
+      </p>
+      <div class="hero-grid">
+        <div class="hero-stat">
+          <strong>约 720 km</strong>
+          <span>两天总自驾里程，含武汉往返及宜昌市内串联</span>
+        </div>
+        <div class="hero-stat">
+          <strong>4.5 h</strong>
+          <span>武汉到宜昌首段车程，建议周六 6:30 左右发车</span>
+        </div>
+        <div class="hero-stat">
+          <strong>448 元</strong>
+          <span>按线上票价和两间标间测算的人均参考总花费</span>
+        </div>
+        <div class="hero-stat">
+          <strong>3 个主点</strong>
+          <span>三峡大坝、三峡大瀑布、宜昌博物馆，辅以夜游和美食</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="quick-nav">
+      <a href="#route">路线总览</a>
+      <a href="#day1">周六安排</a>
+      <a href="#day2">周日安排</a>
+      <a href="#spots">景区详解</a>
+      <a href="#budget">预算</a>
+      <a href="#stay-food">住宿与美食</a>
+      <a href="#nav-map">高德导航</a>
+      <a href="#sources">参考与来源</a>
+    </nav>
+
+    <section id="route" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>路线总览</h2>
+          <p>按 2026 年 4 月 18 日周六早出发、4 月 19 日周日晚回到武汉来排。</p>
+        </div>
+      </div>
+      <div class="route-grid">
+        <div class="route-card">
+          <strong>周六主线</strong>
+          <small>武汉市区 → G42 沪蓉高速 → 三峡大坝旅游区游客换乘中心 → 宜昌万达 / 滨江片区住宿 → 陶珠路 / 铁路坝晚饭夜逛</small>
+        </div>
+        <div class="route-card">
+          <strong>周日主线</strong>
+          <small>酒店 → 三峡大瀑布 → 宜昌博物馆 → G42 沪蓉高速 → 武汉</small>
+        </div>
+        <div class="route-card">
+          <strong>绕路控制</strong>
+          <small>大坝放在入宜第一天，瀑布放在回程前半段；放弃当前闭园的三游洞，也不拉去更南侧的清江画廊。</small>
+        </div>
+      </div>
+
+      <div class="source-strip">
+        实操提醒：周六请导航到“<strong>三峡大坝旅游区游客换乘中心</strong>”，不要只输入“<strong>三峡大坝</strong>”，这样更不容易被带到坝区管制路口。
+        三峡大坝景区按最新公告仍执行实名预约、预付景区交通费的规则；如果你们不打算自驾进坝区核心管控路段，只停游客换乘中心，通常不用把“车辆通行证”当成刚需前置事项。
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>为什么这么排</h2>
+          <p>重点是把时间花在“值回票价”的地方，而不是把半天耗在转场上。</p>
+        </div>
+      </div>
+      <div class="reason-grid">
+        <div class="reason-card">
+          <strong>先大坝后住城里</strong>
+          <small>大坝是宜昌周末最稳的核心目的地，景区成熟、辨识度高。第一天先打掉最大项目，晚上回城区吃饭和休息，第二天不会太累。</small>
+        </div>
+        <div class="reason-card">
+          <strong>瀑布放回程侧</strong>
+          <small>三峡大瀑布在夷陵区黄花镇方向，和回武汉的大方向更接近，作为周日上午项目，比去更西边或更南边的景区更省路。</small>
+        </div>
+        <div class="reason-card">
+          <strong>博物馆作收束</strong>
+          <small>宜昌博物馆免费、室内、信息密度高，适合在第二天下午作为回程前的补充，既有文化含量，又能缓解瀑布徒步后的节奏。</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="day1" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>周六：武汉出发，核心打卡三峡大坝</h2>
+          <p>建议 6:20 至 6:40 之间发车，尽量避开武汉上午出城磨蹭时段。</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="time-row">
+          <div class="time-stamp">06:30</div>
+          <div class="time-card">
+            <h3>武汉出发</h3>
+            <p>
+              4 人自驾从武汉上 G42 沪蓉高速西行。早餐建议在武汉解决，路上准备水、功能饮料和轻食，别把第一顿正餐压到宜昌再吃。
+              这样更适合直扑三峡大坝，避免到景区附近又饿又赶。
+            </p>
+            <div class="chips">
+              <span class="chip">建议司机轮流休息</span>
+              <span class="chip">服务区只做短停</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">11:00</div>
+          <div class="time-card">
+            <h3>抵达三峡大坝旅游区游客换乘中心</h3>
+            <p>
+              正常周末车程按 4.5 小时上下估算。到达后先整理装备、上洗手间，再完成安检和换乘。按照最新公告，散客需实名预约，
+              可通过微信公众服务号“<strong>三峡大坝旅游</strong>”办理，并预付景区交通费。
+            </p>
+            <div class="chips">
+              <span class="chip">预约必做</span>
+              <span class="chip">门票免费</span>
+              <span class="chip">景区交通费常见 35 元/人</span>
+            </div>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市夷陵区三峡大坝旅游区游客换乘中心&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">高德导航</a>
+              <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市夷陵区三峡大坝旅游区游客换乘中心&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">高德搜索</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">12:00</div>
+          <div class="time-card">
+            <h3>坝区简午餐</h3>
+            <p>
+              这里不建议安排复杂正餐，简餐即可，控制在 30 至 40 分钟。重点是把主要游玩时段留给三峡大坝的观景平台。
+              如果你们带了面包、水果和咖啡，效率反而更高。
+            </p>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">12:40</div>
+          <div class="time-card">
+            <h3>进入三峡大坝旅游区，按“坛子岭 → 185 平台 → 截流纪念园”顺序游玩</h3>
+            <p>
+              这样看点最完整，也比较符合大多数游客的节奏。整体安排 3 至 3.5 小时比较合适，不会太赶，也不至于拖慢晚上的进城时间。
+            </p>
+            <div class="chips">
+              <span class="chip">重点看五级船闸</span>
+              <span class="chip">185 平台适合合照</span>
+              <span class="chip">纪念园适合看工程设备</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">16:30</div>
+          <div class="time-card">
+            <h3>离开坝区，前往宜昌城区酒店</h3>
+            <p>
+              住在万达滨江 / 三峡游客中心 / 夷陵广场一带比较平衡：晚上吃饭方便，第二天去瀑布和回武汉都不算折腾。
+              预算优先的话，订两间商旅标间即可，不需要追求豪华酒店。
+            </p>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">18:30</div>
+          <div class="time-card">
+            <h3>晚饭安排在陶珠路或铁路坝小吃街，饭后逛滨江</h3>
+            <p>
+              晚餐适合吃宜昌鮰鱼、土家菜、红油包子、凉虾这一类地方风味。饭后可顺路去滨江公园、夷陵长江大桥桥头或者二马路一带散步，
+              夜景比单纯在商场里待着更有宜昌感。
+            </p>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市西陵区陶珠路美食街&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航去晚饭</a>
+              <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市西陵区二马路&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">看夜景搜索点</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="day2" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>周日：三峡大瀑布 + 博物馆，晚上回武汉</h2>
+          <p>第二天路线偏“自然风景 + 文化收束”，避免再上一个超重景区。</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="time-row">
+          <div class="time-stamp">08:00</div>
+          <div class="time-card">
+            <h3>早餐尽量本地化，但别吃太重</h3>
+            <p>
+              推荐红油包子、凉虾、豆浆、热干面这类组合。瀑布景区有步行和湿身段，吃太撑不舒服，吃太少也不够撑到午饭。
+            </p>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">09:00</div>
+          <div class="time-card">
+            <h3>出发去三峡大瀑布</h3>
+            <p>
+              按宜昌旅游网最新攻略，景区建议从 8:30 开园后尽早入园，游玩时长 3 至 4 小时，全程约 5 公里，适合步行和观光车搭配。
+              周末上午去能避开更大的午后人流。
+            </p>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市夷陵区黄花镇三峡大瀑布景区&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">高德导航</a>
+              <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市夷陵区黄花镇三峡大瀑布景区&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">高德搜索</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">09:45</div>
+          <div class="time-card">
+            <h3>瀑布主线游玩：晃晃桥 → 桃花湖 → 主瀑 → 穿瀑 → 观瀑台</h3>
+            <p>
+              这条线是景区最有记忆点的一段。主瀑高 102 米、宽 80 米，靠近时水雾很足；穿瀑体验是全国少见的“直接从水幕后面走过去”，
+              很适合年轻人拍照和录像。建议带防滑鞋、雨衣、手机防水袋。
+            </p>
+            <div class="chips">
+              <span class="chip">成人票线上常见 58 元起</span>
+              <span class="chip">挂牌价 115 元</span>
+              <span class="chip">往返电瓶车 20 元可选</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">13:10</div>
+          <div class="time-card">
+            <h3>景区附近吃农家午饭</h3>
+            <p>
+              午饭建议控制在 45 至 60 分钟，选炕土豆、腊猪蹄、榨广椒、土鸡汤这类地方农家菜即可。司机不建议饮酒，
+              下午还要进城和返汉。
+            </p>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">14:40</div>
+          <div class="time-card">
+            <h3>宜昌博物馆 1.5 小时快览</h3>
+            <p>
+              宜昌博物馆官网显示每周二至周日 9:00 至 17:00 开放，16:00 停止入馆，周一闭馆。作为回程前最后一站，
+              这里最适合看“古城记忆”和巴楚文化脉络，不用再暴走，也能把这趟宜昌的历史背景补上。
+            </p>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市伍家岗区宜昌博物馆&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航去博物馆</a>
+              <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市伍家岗区宜昌博物馆&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">高德搜索</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <div class="time-stamp">16:30</div>
+          <div class="time-card">
+            <h3>返程回武汉</h3>
+            <p>
+              直接走 G42 沪蓉高速回武汉，途中在服务区补一次咖啡和晚餐即可。顺利的话 21:00 左右回到武汉市区，
+              既不需要熬得太晚，也把周末内容填满了。
+            </p>
+            <div class="chips">
+              <span class="chip">建议 18:30 左右服务区短停</span>
+              <span class="chip">周日晚返汉要留出进城拥堵余量</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="spots" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>景区与点位详解</h2>
+          <p>把真正值得停留的看点拆开讲，方便临场取舍。</p>
+        </div>
+      </div>
+      <div class="place-grid">
+        <article class="place-card">
+          <img src="./yichang-weekend-assets/three-gorges-dam.jpg" alt="三峡大坝" />
+          <div class="place-body">
+            <h3>三峡大坝旅游区</h3>
+            <div class="place-meta">
+              <span class="pill">核心景区</span>
+              <span class="pill">门票免费</span>
+              <span class="pill">实名预约</span>
+            </div>
+            <p>
+              这是整个宜昌周末行程里最不能省的一站。它的价值不只是“看一座坝”，而是把长江、峡谷、五级船闸、超级工程和观景平台浓缩在一起。
+              如果你们四个人都是 30 岁左右，第一次周末自驾来宜昌，大坝几乎是最稳的首选。
+            </p>
+            <ul>
+              <li>坛子岭：俯瞰全局最完整，适合理解大坝、双线五级船闸和库区空间关系。</li>
+              <li>185 平台：和坝顶海拔同高，拍人像、合照、看坝体尺度感最好。</li>
+              <li>截流纪念园：更偏工程叙事，能看大型施工设备、江面转折和“当年怎么把江截住”的现场感。</li>
+              <li>游玩建议：按 3 至 3.5 小时安排足够，别在景区内吃太慢。</li>
+            </ul>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市夷陵区三峡大坝旅游区游客换乘中心&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">高德导航</a>
+              <a class="button secondary" href="https://m.yichangly.com/news/show-8277.html" target="_blank" rel="noreferrer">查看预约说明</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card">
+          <img src="./yichang-weekend-assets/three-gorges-waterfall.jpg" alt="三峡大瀑布" />
+          <div class="place-body">
+            <h3>三峡大瀑布</h3>
+            <div class="place-meta">
+              <span class="pill">自然景观</span>
+              <span class="pill">体感最强</span>
+              <span class="pill">适合拍照</span>
+            </div>
+            <p>
+              三峡大瀑布的优点是体验感直接，和大坝形成非常明显的反差。前一天看“人造超级工程”，第二天看“峡谷水幕穿越”，
+              周末两天的层次会更好。宜昌旅游网的攻略里提到主瀑高 102 米、宽 80 米，也是这里最震撼的一段。
+            </p>
+            <ul>
+              <li>晃晃桥：横跨峡谷，适合拍动态和广角照片。</li>
+              <li>主瀑：靠近以后水雾压迫感很强，是整条线的情绪高点。</li>
+              <li>穿瀑体验：从瀑布水幕后走过，衣服和鞋要做好防水准备。</li>
+              <li>观瀑台和悬崖电梯：体力一般也能拍到不错的全景，不用硬扛全程暴走。</li>
+            </ul>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市夷陵区黄花镇三峡大瀑布景区&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">高德导航</a>
+              <a class="button secondary" href="https://m.yichangly.com/news/show-7745.html" target="_blank" rel="noreferrer">查看票价玩法</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card">
+          <img src="./yichang-weekend-assets/yichang-museum.png" alt="宜昌博物馆" />
+          <div class="place-body">
+            <h3>宜昌博物馆</h3>
+            <div class="place-meta">
+              <span class="pill">免费</span>
+              <span class="pill">室内收尾</span>
+              <span class="pill">历史文化</span>
+            </div>
+            <p>
+              如果你们不想第二天下午完全变成“赶路模式”，宜昌博物馆是最合理的补位。它新馆体量很大，官网介绍主体建筑按国家一级馆标准建设，
+              主题围绕宜昌历史文化、巴楚交融和城市记忆展开，信息密度高但不累。
+            </p>
+            <ul>
+              <li>适合快览 1 至 1.5 小时，不建议第一次来就想深度看完所有展厅。</li>
+              <li>重点看“古城记忆”相关内容，能把这座城市从三峡工程以外的背景补齐。</li>
+              <li>优势在于免费、停车相对方便、离回武汉的大方向不远。</li>
+            </ul>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市伍家岗区宜昌博物馆&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">高德导航</a>
+              <a class="button secondary" href="https://www.ycbwg.com/" target="_blank" rel="noreferrer">官网开放信息</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card">
+          <img src="./yichang-weekend-assets/tieluba-foodstreet.jpg" alt="铁路坝小吃街" />
+          <div class="place-body">
+            <h3>晚间补充点：陶珠路 / 铁路坝 / 二马路</h3>
+            <div class="place-meta">
+              <span class="pill">本地吃喝</span>
+              <span class="pill">夜逛友好</span>
+              <span class="pill">不费体力</span>
+            </div>
+            <p>
+              对周末两天自驾来说，晚上不建议再硬塞一个“大景区”，而应该把城市风味留出来。陶珠路是官方提到的“十大必打卡荆楚美食街”，
+              铁路坝适合扫小吃，二马路和滨江一带适合散步、喝点东西、看长江夜色。
+            </p>
+            <ul>
+              <li>更适合的玩法是“正餐 + 小吃 + 散步”，而不是只去商场随便吃一顿。</li>
+              <li>地方风味优先尝：宜昌鮰鱼、红油包子、凉虾、炕土豆、土家腊味。</li>
+              <li>如果时间晚了，保留一个街区即可，不需要三个都打卡。</li>
+            </ul>
+            <div class="cta-row">
+              <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市西陵区陶珠路美食街&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航去陶珠路</a>
+              <a class="button secondary" href="https://m.yichangly.com/news/show-7507.html" target="_blank" rel="noreferrer">铁路坝参考</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="budget" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>预算拆解</h2>
+          <p>按 4 人、2 间标间测算，尽量保守，但把油费、高速费、停车费排除在外。</p>
+        </div>
+      </div>
+      <div class="budget-layout">
+        <div>
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>项目</th>
+                <th>单价 / 人</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>三峡大坝景区交通费</td>
+                <td>35 元</td>
+                <td>按宜昌旅游网与常见出行攻略口径，预约时预付景区交通费；大坝本身门票免费。</td>
+              </tr>
+              <tr>
+                <td>三峡大瀑布</td>
+                <td>58 元</td>
+                <td>按线上团购起价测算；若买挂牌价 115 元，预算会明显抬高。</td>
+              </tr>
+              <tr>
+                <td>三峡大瀑布观光车</td>
+                <td>20 元</td>
+                <td>往返电瓶车可选，体力好也可以省掉。</td>
+              </tr>
+              <tr>
+                <td>住宿</td>
+                <td>110 元</td>
+                <td>按两间标间合计约 440 元估算，人均 110 元。</td>
+              </tr>
+              <tr>
+                <td>餐饮</td>
+                <td>225 元</td>
+                <td>含周六简午餐、周六晚饭、夜间小吃、周日早餐、周日午饭、路上饮料零食。</td>
+              </tr>
+              <tr>
+                <td>宜昌博物馆</td>
+                <td>0 元</td>
+                <td>免费，适合作为预算缓冲项。</td>
+              </tr>
+              <tr>
+                <td>合计</td>
+                <td>448 元</td>
+                <td>仍在 500 元以内，且有一定浮动空间。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="budget-card">
+          <strong>预算边界怎么控</strong>
+          <small>
+            这套方案能稳住预算，关键在三点：一是大坝只付景区交通费，不上升级项目；二是三峡大瀑布尽量提前在线买票；
+            三是住宿不追求高星，守住两间标间 400 至 500 元的总价带。
+          </small>
+          <div class="chips">
+            <span class="chip">推荐总预算：每人 450 元左右</span>
+            <span class="chip">预算上限：每人 500 元</span>
+            <span class="chip">油费 / 过路费 / 停车另算</span>
+          </div>
+          <div class="source-strip" style="margin-top: 16px;">
+            如果三峡大瀑布当天只剩挂牌价 115 元，而你们又全部坐电瓶车，这项就会比当前测算多出接近 80 元/人。
+            这种情况下建议把周六夜间小吃压缩一点，或者住宿往 180 至 200 元 / 间的商旅标准间找。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stay-food" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>住宿与美食</h2>
+          <p>不追求网红酒店，追求“晚上好吃、次日好走、停车不麻烦”。</p>
+        </div>
+      </div>
+      <div class="stay-grid">
+        <div class="stay-card">
+          <strong>首选住宿片区：万达滨江 / 三峡游客中心附近</strong>
+          <p>
+            这是这套路线最均衡的住宿点。周六从大坝回城不算太晚，周日去瀑布和博物馆都方便，晚饭和散步点也集中。
+            预算上更适合找两间 180 至 240 元 / 间的商旅或连锁酒店。
+          </p>
+        </div>
+        <div class="stay-card">
+          <strong>备选住宿片区：CBD / 夷陵广场</strong>
+          <p>
+            吃饭和夜生活更成熟，但第二天早上出发会比万达一带稍微多一点市区通行时间。
+            如果你们更看重晚上逛街和吃喝，这里也完全可以住。
+          </p>
+        </div>
+      </div>
+      <div class="food-grid" style="margin-top: 16px;">
+        <div class="food-card">
+          <strong>周六正餐重点</strong>
+          <p>
+            宜昌鮰鱼是官方提到的“十大必点楚菜”，红油包子是“十大必吃楚点”。如果只选一顿最有代表性的饭，
+            建议周六晚饭吃鱼或江鲜锅，顺手补一个红油包子和凉虾做本地小吃收尾。
+          </p>
+        </div>
+        <div class="food-card">
+          <strong>周日农家菜重点</strong>
+          <p>
+            三峡大瀑布附近更适合吃朴素但出菜快的农家菜，推荐炕土豆、腊猪蹄、榨广椒、土鸡汤、农家时蔬，不建议搞太重口或太拖时间的大餐。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nav-map" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>高德导航快捷入口</h2>
+          <p>手机端可直接点，电脑端会打开高德网页或拉起客户端。</p>
+        </div>
+      </div>
+      <div class="nav-grid">
+        <div class="nav-card">
+          <div>
+            <strong>三峡大坝游客换乘中心</strong>
+            <p>周六第一个目的地。建议直接导这里，不要只输“三峡大坝”。</p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市夷陵区三峡大坝旅游区游客换乘中心&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航</a>
+            <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市夷陵区三峡大坝旅游区游客换乘中心&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">搜索</a>
+          </div>
+        </div>
+
+        <div class="nav-card">
+          <div>
+            <strong>宜昌万达广场</strong>
+            <p>住宿锚点。周六晚上把酒店订在这一带最省心。</p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市伍家岗区宜昌万达广场&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航</a>
+            <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市伍家岗区宜昌万达广场&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">搜索</a>
+          </div>
+        </div>
+
+        <div class="nav-card">
+          <div>
+            <strong>陶珠路美食街</strong>
+            <p>周六晚饭优先推荐点，官方报道里提到的本地美食街。</p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市西陵区陶珠路美食街&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航</a>
+            <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市西陵区陶珠路美食街&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">搜索</a>
+          </div>
+        </div>
+
+        <div class="nav-card">
+          <div>
+            <strong>三峡大瀑布</strong>
+            <p>周日上午主景区。建议 9:45 前后到达，节奏更舒服。</p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市夷陵区黄花镇三峡大瀑布景区&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航</a>
+            <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市夷陵区黄花镇三峡大瀑布景区&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">搜索</a>
+          </div>
+        </div>
+
+        <div class="nav-card">
+          <div>
+            <strong>宜昌博物馆</strong>
+            <p>周日下午收尾点，免费且适合返程前轻松看。</p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市伍家岗区宜昌博物馆&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航</a>
+            <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市伍家岗区宜昌博物馆&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">搜索</a>
+          </div>
+        </div>
+
+        <div class="nav-card">
+          <div>
+            <strong>二马路</strong>
+            <p>如果周六晚想看江边夜景或喝点东西，可把这里当补充目的地。</p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="https://uri.amap.com/navigation?to=湖北省宜昌市西陵区二马路&amp;mode=car&amp;src=weekend_yichang_trip&amp;callnative=1" target="_blank" rel="noreferrer">导航</a>
+            <a class="button secondary" href="https://uri.amap.com/search?keyword=湖北省宜昌市西陵区二马路&amp;src=weekend_yichang_trip" target="_blank" rel="noreferrer">搜索</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>出发前清单</h2>
+          <p>这部分看起来不起眼，但决定现场会不会手忙脚乱。</p>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note-card">
+          <strong>一定提前确认</strong>
+          <ul>
+            <li>三峡大坝是否已完成实名预约，同行 4 人证件信息是否都录入。</li>
+            <li>三峡大瀑布线上票价是否还能买到 58 元附近的价格。</li>
+            <li>酒店是否有停车场或附近停车位。</li>
+            <li>宜昌博物馆周一闭馆，这次是周日去，正常开放，但仍建议出发前再看官网公告。</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <strong>随车装备建议</strong>
+          <ul>
+            <li>雨衣、防滑鞋、纸巾、备用袜子，给三峡大瀑布穿瀑准备。</li>
+            <li>充电线、车载充电器、纸质湿巾和垃圾袋。</li>
+            <li>一件轻薄外套，瀑布区和大坝观景平台风都不小。</li>
+            <li>能量棒、水果和矿泉水，避免在高峰时段被景区配套餐饮拖节奏。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="source-strip">
+        备选说明：三游洞当前不建议纳入主行程。公开旅游资讯里已出现“自 2025 年 12 月 15 日起因提档升级暂停对外开放”的提示，
+        所以本页面没有把它列为可执行路线的一部分，避免临场扑空。
+      </div>
+    </section>
+
+    <section id="sources" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>参考与来源</h2>
+          <p>优先放了官方或半官方信息，再补充可阅读的参考攻略。</p>
+        </div>
+      </div>
+      <div class="refs-grid">
+        <div class="refs-card">
+          <strong>景区与开放信息</strong>
+          <ul>
+            <li><a href="https://m.yichangly.com/news/show-8277.html" target="_blank" rel="noreferrer">三峡大坝旅游区开闭园与预约公告</a></li>
+            <li><a href="https://m.yichangly.com/news/show-7745.html" target="_blank" rel="noreferrer">三峡大瀑布 2026 玩法、票价和交通攻略</a></li>
+            <li><a href="https://www.ycbwg.com/" target="_blank" rel="noreferrer">宜昌博物馆官网</a></li>
+            <li><a href="https://m.yichangly.com/news/show-7507.html" target="_blank" rel="noreferrer">铁路坝小吃街参考页</a></li>
+            <li><a href="https://gyjc.sc.yichang.gov.cn/article/6241ea3d7095446ca45144d998911fe2" target="_blank" rel="noreferrer">宜昌门户网站：鮰鱼、红油包子与陶珠路美食街报道</a></li>
+          </ul>
+        </div>
+        <div class="refs-card">
+          <strong>可延伸阅读的游记 / 社区攻略</strong>
+          <ul>
+            <li><a href="https://you.ctrip.com/sight/yichang313/" target="_blank" rel="noreferrer">携程社区：宜昌景点与游记入口</a></li>
+            <li><a href="https://you.ctrip.com/searchsite/Sight?query=%E4%B8%89%E5%B3%A1%E5%A4%A7%E5%9D%9D" target="_blank" rel="noreferrer">携程社区：三峡大坝相关攻略入口</a></li>
+            <li><a href="https://www.mafengwo.cn/search/s.php?q=%E5%AE%9C%E6%98%8C" target="_blank" rel="noreferrer">马蜂窝：宜昌攻略搜索页</a></li>
+            <li><a href="https://www.mafengwo.cn/search/s.php?q=%E4%B8%89%E5%B3%A1%E5%A4%A7%E5%9D%9D" target="_blank" rel="noreferrer">马蜂窝：三峡大坝攻略搜索页</a></li>
+          </ul>
+          <p style="margin-top: 14px;">
+            这些社区链接我放的是入口页而不是单篇笔记，目的是避免放一篇风格太个人化、且可能很快过时的游记。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      页面生成时间：2026-04-14。预算和开放信息已尽量按当前可查询资料整理，临行前仍建议再核对一次预约与票价。
+    </footer>
+  </div>
+</body>
+</html>
