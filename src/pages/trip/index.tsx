@@ -1,5 +1,6 @@
 import { Image, Text, View } from '@tarojs/components'
 import Taro, { useDidShow, useRouter } from '@tarojs/taro'
+import { useEffect, useState } from 'react'
 import { tripsById } from '../../data/trips'
 import type { LinkItem } from '../../types/trip'
 import './index.scss'
@@ -13,6 +14,7 @@ function openLink(link: LinkItem) {
 export default function TripPage() {
   const router = useRouter()
   const trip = tripsById[router.params.id || '']
+  const [selectedRouteId, setSelectedRouteId] = useState('')
 
   useDidShow(() => {
     if (trip) {
@@ -21,6 +23,10 @@ export default function TripPage() {
       })
     }
   })
+
+  useEffect(() => {
+    setSelectedRouteId(trip?.routeVariants?.[0]?.id || '')
+  }, [trip?.id])
 
   if (!trip) {
     return (
@@ -39,6 +45,9 @@ export default function TripPage() {
       </View>
     )
   }
+
+  const activeRoute = trip.routeVariants?.find(route => route.id === selectedRouteId) || trip.routeVariants?.[0]
+  const detailContent = activeRoute || trip
 
   return (
     <View className='trip-page'>
@@ -100,7 +109,59 @@ export default function TripPage() {
           </View>
         </View>
 
-        {trip.days.map(day => (
+        {trip.routeVariants?.length ? (
+          <View className='trip-panel'>
+            <Text className='trip-section__title'>分线路选择</Text>
+            <Text className='trip-section__subtitle'>两条线共用“武汉出发 + 天柱山登山”主轴，区别主要在下山后的晚饭落点、住宿片区和第二天收尾方式。</Text>
+            <View className='trip-switcher'>
+              {trip.routeVariants.map(route => {
+                const isActive = route.id === activeRoute?.id
+                return (
+                  <View
+                    className={`trip-switcher__tab ${isActive ? 'trip-switcher__tab--active' : ''}`}
+                    key={route.id}
+                    onClick={() => setSelectedRouteId(route.id)}
+                  >
+                    <Text className='trip-switcher__title'>{route.title}</Text>
+                    <Text className='trip-switcher__desc'>{route.summary}</Text>
+                    <View className='trip-chip-group'>
+                      {route.chips.map(chip => (
+                        <Text className='trip-chip' key={chip}>
+                          {chip}
+                        </Text>
+                      ))}
+                    </View>
+                  </View>
+                )
+              })}
+            </View>
+          </View>
+        ) : null}
+
+        {activeRoute ? (
+          <View className='trip-panel'>
+            <Text className='trip-section__title'>{activeRoute.title}总览</Text>
+            <Text className='trip-section__subtitle'>{activeRoute.summary}</Text>
+            <View className='trip-grid trip-grid--three'>
+              {activeRoute.routeCards.map(card => (
+                <View className='trip-card' key={card.title}>
+                  <Text className='trip-card__title'>{card.title}</Text>
+                  <Text className='trip-card__desc'>{card.description}</Text>
+                </View>
+              ))}
+            </View>
+            <View className='trip-grid trip-grid--three'>
+              {activeRoute.reasonCards.map(card => (
+                <View className='trip-card' key={card.title}>
+                  <Text className='trip-card__title'>{card.title}</Text>
+                  <Text className='trip-card__desc'>{card.description}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        ) : null}
+
+        {detailContent.days.map(day => (
           <View className='trip-panel' key={day.id}>
             <Text className='trip-section__title'>{day.title}</Text>
             <Text className='trip-section__subtitle'>{day.subtitle}</Text>
@@ -191,7 +252,7 @@ export default function TripPage() {
                 <Text>参考单价 / 人</Text>
                 <Text>说明</Text>
               </View>
-              {trip.budget.items.map(item => (
+              {detailContent.budget.items.map(item => (
                 <View className='trip-budget__row' key={item.item}>
                   <Text>{item.item}</Text>
                   <Text>{item.cost}</Text>
@@ -201,16 +262,16 @@ export default function TripPage() {
             </View>
 
             <View className='trip-budget__card'>
-              <Text className='trip-card__title'>{trip.budget.title}</Text>
-              <Text className='trip-card__desc'>{trip.budget.description}</Text>
+              <Text className='trip-card__title'>{detailContent.budget.title}</Text>
+              <Text className='trip-card__desc'>{detailContent.budget.description}</Text>
               <View className='trip-chip-group'>
-                {trip.budget.chips.map(chip => (
+                {detailContent.budget.chips.map(chip => (
                   <Text className='trip-chip' key={chip}>
                     {chip}
                   </Text>
                 ))}
               </View>
-              {trip.budget.alert ? <Text className='trip-budget__alert'>{trip.budget.alert}</Text> : null}
+              {detailContent.budget.alert ? <Text className='trip-budget__alert'>{detailContent.budget.alert}</Text> : null}
             </View>
           </View>
         </View>
@@ -218,7 +279,7 @@ export default function TripPage() {
         <View className='trip-panel'>
           <Text className='trip-section__title'>住宿与美食</Text>
           <View className='trip-grid trip-grid--two'>
-            {trip.stayCards.map(card => (
+            {detailContent.stayCards.map(card => (
               <View className='trip-card' key={card.title}>
                 <Text className='trip-card__title'>{card.title}</Text>
                 <Text className='trip-card__desc'>{card.description}</Text>
@@ -226,7 +287,7 @@ export default function TripPage() {
             ))}
           </View>
           <View className='trip-grid trip-grid--two'>
-            {trip.foodCards.map(card => (
+            {detailContent.foodCards.map(card => (
               <View className='trip-card' key={card.title}>
                 <Text className='trip-card__title'>{card.title}</Text>
                 <Text className='trip-card__desc'>{card.description}</Text>
@@ -238,7 +299,7 @@ export default function TripPage() {
         <View className='trip-panel'>
           <Text className='trip-section__title'>高德导航快捷入口</Text>
           <View className='trip-grid trip-grid--two'>
-            {trip.navCards.map(card => (
+            {detailContent.navCards.map(card => (
               <View className='trip-card' key={card.title}>
                 <Text className='trip-card__title'>{card.title}</Text>
                 <Text className='trip-card__desc'>{card.description}</Text>

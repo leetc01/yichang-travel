@@ -72,6 +72,20 @@ export interface NavItem {
   actions: LinkItem[]
 }
 
+export interface RouteVariant {
+  id: string
+  title: string
+  summary: string
+  chips: string[]
+  routeCards: InfoCard[]
+  reasonCards: InfoCard[]
+  days: DayPlan[]
+  budget: BudgetSection
+  stayCards: InfoCard[]
+  foodCards: InfoCard[]
+  navCards: NavItem[]
+}
+
 export interface TripPlan {
   id: string
   city: string
@@ -94,4 +108,5 @@ export interface TripPlan {
   notes: NotesGroup[]
   sources: SourceGroup[]
   legacyArchivePath?: string
+  routeVariants?: RouteVariant[]
 }
